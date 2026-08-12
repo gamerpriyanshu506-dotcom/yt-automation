@@ -2,14 +2,13 @@ import os
 from fastapi import FastAPI, UploadFile, File, Form, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
-import google.generativeai as genai
+from google import genai
 
 app = FastAPI()
 templates = Jinja2Templates(directory="templates")
 
-api_key = os.getenv("GEMINI_API_KEY")
-if api_key:
-    genai.configure(api_key=api_key)
+api_key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
+client = genai.Client(api_key=api_key) if api_key else None
 
 @app.get("/", response_class=HTMLResponse)
 async def serve_dashboard(request: Request):
@@ -21,7 +20,12 @@ async def generate_metadata(
     thumbnail: UploadFile = File(None)
 ):
     try:
-        model = genai.GenerativeModel("gemini-1.5-flash")
+        if not api_key:
+            return JSONResponse(
+                status_code=500,
+                content={"status": "error", "message": "API key missing in Render Environment"}
+            )
+
         prompt = f"""
         Mera YouTube Video Topic hai: '{topic}'.
         Is video ke liye:
@@ -29,7 +33,12 @@ async def generate_metadata(
         2. Complete SEO Description with Hashtags
         3. Top 15 Search Tags
         """
-        response = model.generate_content(prompt)
+        
+        # Updated Model
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt,
+        )
 
         return {
             "status": "success",
