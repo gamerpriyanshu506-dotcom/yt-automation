@@ -8,13 +8,12 @@ app = FastAPI()
 
 templates = Jinja2Templates(directory="templates")
 
-# Key yahan Render ke Environment Variable se automatic uthi jayegi
 api_key = os.getenv("OPENAI_API_KEY")
 openai_client = OpenAI(api_key=api_key)
 
 @app.get("/", response_class=HTMLResponse)
 async def serve_dashboard(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request=request, name="index.html")
 
 @app.post("/generate-metadata")
 async def generate_metadata(
