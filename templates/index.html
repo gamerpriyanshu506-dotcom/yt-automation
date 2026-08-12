@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>YouTube AI Automation Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white min-h-screen p-8">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-3xl font-bold text-red-500 mb-8">🔴 YouTube AI Automation Studio</h1>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                <h2 class="text-xl font-bold mb-4 text-blue-400">🎬 Video SEO Generator</h2>
+                <form action="/generate-metadata" method="post" enctype="multipart/form-data" class="space-y-4">
+                    <input type="text" name="topic" placeholder="Enter Video Topic..." class="w-full p-2 bg-slate-700 rounded border border-slate-600">
+                    <input type="file" name="thumbnail" class="w-full text-sm text-slate-300">
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 py-2 rounded font-bold">Generate AI Titles & Tags</button>
+                </form>
+            </div>
+            <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                <h2 class="text-xl font-bold mb-4 text-green-400">📧 Sponsorship Hub</h2>
+                <p class="text-sm text-slate-300">AI Scam Filter Active</p>
+            </div>
+            <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                <h2 class="text-xl font-bold mb-4 text-red-400">🔴 Live Stream AI</h2>
+                <p class="text-sm text-slate-300">Auto Spam Delete Active</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
