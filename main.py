@@ -2,14 +2,14 @@ import os
 from fastapi import FastAPI, UploadFile, File, Form, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
-from openai import OpenAI
+import google.generativeai as genai
 
 app = FastAPI()
-
 templates = Jinja2Templates(directory="templates")
 
-api_key = os.getenv("OPENAI_API_KEY")
-openai_client = OpenAI(api_key=api_key)
+api_key = os.getenv("GEMINI_API_KEY")
+if api_key:
+    genai.configure(api_key=api_key)
 
 @app.get("/", response_class=HTMLResponse)
 async def serve_dashboard(request: Request):
@@ -21,6 +21,7 @@ async def generate_metadata(
     thumbnail: UploadFile = File(None)
 ):
     try:
+        model = genai.GenerativeModel("gemini-1.5-flash")
         prompt = f"""
         Mera YouTube Video Topic hai: '{topic}'.
         Is video ke liye:
@@ -28,19 +29,12 @@ async def generate_metadata(
         2. Complete SEO Description with Hashtags
         3. Top 15 Search Tags
         """
-
-        response = openai_client.chat.completions.create(
-            model="gpt-4o-mini",
-            messages=[
-                {"role": "system", "content": "You are a professional YouTube SEO Expert."},
-                {"role": "user", "content": prompt}
-            ]
-        )
+        response = model.generate_content(prompt)
 
         return {
             "status": "success",
             "topic": topic,
-            "ai_suggestion": response.choices[0].message.content
+            "ai_suggestion": response.text
         }
     except Exception as e:
         return JSONResponse(
